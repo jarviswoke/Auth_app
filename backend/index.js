@@ -3,6 +3,7 @@ const app = express();
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const AuthRouter = require('./Routes/AuthRouter');
+const ProductRouter = require('./Routes/ProductRouter');
 
 require('dotenv').config();
 require('./Models/db');
@@ -13,11 +14,11 @@ app.get('/ping', (req, res) => {
 });
 
 app.use(bodyParser.json());
-app.use(cors())
-// too allow diff ex-port:3000 when call 8080
-// currently open to all or just add those ip inside cors
+app.use(cors());
 app.use('/auth', AuthRouter);
+app.use('/products', ProductRouter);
+
 
 app.listen(PORT, () => {
-    console.log(`Server is running on ${PORT}`);
+    console.log(`Server is running on ${PORT}`)
 })
